@@ -36,7 +36,7 @@ There are several programs that are useful for obtaining the key codes and plann
 
 ## Linux
 
-In the case of Linux, VMPK does not use the [scancodes](https://www.win.tue.nl/~aeb/linux/kbd/scancodes.html) that are produced by the keyboard drivers directly, but uses the so-called 'keycodes' of the X11 keyboard driver, managed through the XCB library. A program to obtain them interatively is ['xev'](https://linux.die.net/man/1/xev):
+In the case of Linux, VMPK does not use the [scancodes](https://www.win.tue.nl/~aeb/linux/kbd/scancodes.html) that are produced by the keyboard drivers directly, but uses the so-called 'keycodes' of the X11 keyboard driver, managed through the XCB library. A program to obtain them interactively is ['xev'](https://linux.die.net/man/1/xev):
 
 ~~~
     $ xev
@@ -75,4 +75,4 @@ Another utility: [kbdedit](http://www.kbdedit.com/demo.html)
 
 ## macOS
 
-The [KeyCodes](https://manytricks.com/keycodes/) utility is also available in the AppStore: https://apps.apple.com/us/app/key-codes/id414568915
+The [KeyCodes](https://manytricks.com/keycodes/) utility is also available in the [App Store](https://apps.apple.com/us/app/key-codes/id414568915)
