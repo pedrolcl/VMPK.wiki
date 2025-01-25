@@ -125,3 +125,27 @@ $ src/vmpk
 Note: translations and other data files won't work until you install the program on your system.
 
 That's all. Happy hacking!
+
+## Particularities of the target platforms
+
+The build process is very similar on all supported target platforms (Linux, Windows and macOS) but there are some particularities worth noting.
+
+You need on all platforms Qt6 (default) or Qt5 (deprecated). Depending on your operating system version and compiler, you need to check which version you can use:
+* [Qt6](https://doc.qt.io/qt-6/supported-platforms.html)
+* [Qt5](https://doc.qt.io/qt-5/supported-platforms.html)
+
+#### Linux
+On Linux, The GCC compiler is provided by your Linux distro. VMPK depends on some 3rd party packages to generate sound using synthesizers:
+* ALSA support is mandatory. You need to install the [ALSA library](https://repology.org/projects/?search=alsa) development package
+* [PulseAudio](https://repology.org/projects/?search=PulseAudio) is recommended. You may install the native development package or the compatibility layer of [PipeWire](https://repology.org/project/pipewire/versions)
+* [FluidSynth](https://repology.org/project/fluidsynth/versions) is recommended. 
+* [Sonivox](https://repology.org/project/sonivox/versions) is the default synth on Linux. If you can't find the library on your Linux distro, then you will need to [download the source code](https://github.com/pedrolcl/sonivox) and build it yourself.
+
+#### Windows
+You can choose two supported tool chains: [MSVC](https://visualstudio.microsoft.com/vs/features/cplusplus/) and [MinGW](https://www.mingw-w64.org/), each one providing its own compiler and utilities. 
+* To use MSVC, install the [command line tools](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line) compiler, and also the [vcpkg](https://vcpkg.io/en/) package manager, that provides for instance [FluidSynth](https://vcpkg.io/en/package/fluidsynth). It also provides Qt5 and Qt6 for x64, x86 and ARM64.
+* To use MinGW, the recommended way is [Msys2](https://www.msys2.org/) to install the compiler and libraries, for instance [FluidSynth](https://packages.msys2.org/search?q=fluidsynth). It provides Qt5 and Qt6 for x64.
+
+#### macOS
+The Clang compiler is provided by [Apple's XCode](https://developer.apple.com/xcode/).
+The libraries can be provided by either [vcpkg](https://learn.microsoft.com/en-us/vcpkg/) or [Homebrew](https://brew.sh/).
