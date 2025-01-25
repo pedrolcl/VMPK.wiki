@@ -28,15 +28,14 @@ First, create a build directory inside (or outside) the project directory. There
 $ cd ~/projects
 $ cd drumstick
 $ mkdir build
-$ cd build
 ~~~
 
 Second, call CMake with the arguments you prefer.  For instance, if you have Qt 5.15.10 installed at your home directory (`~/Qt/5.15.10/gcc_64`):
 
 ~~~
 $ pwd
-/home/username/projects/drumstick/build
-$ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.15.10/gcc_64 -DCMAKE_BUILD_TYPE=Debug
+/home/username/projects/drumstick/
+$ cmake -S . -B build/ -DCMAKE_PREFIX_PATH=~/Qt/5.15.10/gcc_64 -DCMAKE_BUILD_TYPE=Debug
 ...
 -- Configuring done
 -- Generating done
@@ -46,11 +45,11 @@ $ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.15.10/gcc_64 -DCMAKE_BUILD_TYPE=Debug
 Finally, if the configuration is satisfactory and without errors, you may proceed to compile the libraries, execute the unitary tests, and (optionally) if everything went well, to install it:
 
 ~~~
-$ make
+$ cmake --build build/
 ...
 [100%] Built target manpages
 
-$ make test
+$ ctest --test-dir build/
 
 Running tests...
 Test project /home/username/projects/drumstick/build
@@ -67,7 +66,7 @@ Test project /home/username/projects/drumstick/build
 
 Total Test time (real) =   1.04 sec
 
-$ sudo make install
+$ sudo cmake --install build/
 ~~~
 
 ### Building and running VMPK
@@ -78,15 +77,14 @@ First, create a build directory like the other one:
 $ cd ~/projects
 $ cd vmpk
 $ mkdir build
-$ cd build
 ~~~
 
 Second, invoke cmake providing the Qt5 and Drumstick directories (unless you have installed Drumstick in your system).
 
 ~~~
 $ pwd
-/home/username/projects/vmpk/build
-$ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.15.10/gcc_64 -DCMAKE_BUILD_TYPE=Debug -DDrumstick_DIR=~/projects/drumstick/build
+/home/username/projects/vmpk
+$ cmake -S . -B build/ -DCMAKE_PREFIX_PATH=~/Qt/5.15.10/gcc_64 -DCMAKE_BUILD_TYPE=Debug -DDrumstick_DIR=~/projects/drumstick/build
 -- The CXX compiler identification is GNU 7.4.1
 -- Check for working CXX compiler: /usr/bin/c++
 -- Check for working CXX compiler: /usr/bin/c++ -- works
@@ -110,9 +108,14 @@ $ cmake .. -DCMAKE_PREFIX_PATH=~/Qt/5.15.10/gcc_64 -DCMAKE_BUILD_TYPE=Debug -DDr
 -- Configuring done
 -- Generating done
 -- Build files have been written to: /home/pedro/projects/vmpk/build
+
+$ cmake --build build/
+[...]
+$ sudo cmake --install build/
+[...]
 ~~~
 
-The argument `-DDrumstick_DIR=~/projects/drumstick/build` is taking the Drumstick libraries directly from their build directory. You can build VMPK now using the `make` command and you are done. To execute VMPK before installing, you only need to define an environment variable with the location of the Drumstick plugins:
+The argument `-DDrumstick_DIR=~/projects/drumstick/build` is taking the Drumstick libraries directly from their build directory. You can build VMPK now using `cmake --build` command and you are done. To execute VMPK before installing, you only need to define an environment variable with the location of the Drumstick plugins:
 
 ~~~
 $ export DRUMSTICKRT=~/projects/drumstick/build/lib/drumstick
