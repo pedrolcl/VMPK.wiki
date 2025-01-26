@@ -30,7 +30,7 @@ $ cd drumstick
 $ mkdir build
 ~~~
 
-Second, call CMake with the arguments you prefer.  For instance, if you have Qt 5.15.10 installed at your home directory (`~/Qt/5.15.10/gcc_64`):
+Second, call CMake with the arguments you prefer.  For instance, if you have Qt 5.15.10 installed at your home directory (`~/Qt/5.15.10/gcc_64`). There are many other cmake [options](https://cmake.org/cmake/help/latest/manual/cmake.1.html#options) that you may add.
 
 ~~~
 $ pwd
